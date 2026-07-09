@@ -110,5 +110,57 @@ Observe the result: Look at the sidebar output. Copilot targets the script direc
 5. Links & Checklist Items
 [Text](URL) (Square brackets then Parentheses) — Hyperlink: Turns text into a clickable link.
 - [ ] and - [x] (Dash, space, square brackets) — Task List: Creates checkboxes. The [x] marks a checkbox as completed.
+
+
+
+
+
+Scenario: High-Speed Async Data Ingestion Pipeline
+Your data engineering team is deploying a Python service that queries external APIs. You want Copilot to strictly implement asynchronous networking using modern text formatting, track deployment items, and output a standardized payload structure.
+Hands-On Step-by-Step Implementation
+Step 1: Build the Repository Directives Structure
+In the left-side Explorer Panel, right-click the empty space and select New Folder. Name it .github.
+Right-click your new .github folder, select New File, and name it copilot-instructions.md.
+Open copilot-instructions.md and copy-paste the exact Markdown code block below. This configuration uses every single symbol from your list to format the directives for the AI parser:
+Markdown
+ 
+# Corporate Data Engineering Pipeline Directives## Code Conventions- Target Environment: Python 3.11+- All string formatting must strictly utilize **f-strings**. - Legacy ~~% formatting~~ or ~~.format() methods~~ are explicitly **PROHIBITED**.
+### Naming Schemes1. All core data extraction files must use the `pipeline_` prefix.2. Async function names must always end with the suffix `_fetcher`.
+## Library Restrictions* **PROHIBITED:** Never use the legacy `urllib` or `requests` libraries for asynchronous HTTP tasks.* *MANDATED:* Always use `httpx` or `aiohttp` for async networking operations.
+## Output Schema Standardization- All API endpoint utilities must return a strictly formatted JSON structure matching this exact casing:
+```json
+{
+  "status_code": 200,
+  "payload_data": {},
+  "execution_timestamp": "ISO-8601-string"
+}
+Compliance Alert: Any code containing raw print statements, blocked network requests, or non-standard JSON keys will fail automated pull request validations.
+Compliance Roadmap & Task List
+[x] Create project baseline rules architecture
+[ ] Migrate legacy service scripts away from old HTTP libraries
+[ ] Read the full documentation guide at GitHub Copilot Customization
+4. Save the file (`Ctrl+S` or `Cmd+S`).
+---
+### Step 2: Set Up the Source File
+1. Go back to your **Explorer Panel**, right-click your main project folder, select **New File**, and name it `pipeline_market.py`.
+2. Open `pipeline_market.py` and click inside the empty file to place your cursor.
+---
+### Step 3: Trigger and Test GitHub Copilot
+1. Press `Ctrl+I` (Windows/Linux) or `Cmd+I` (macOS) to open the **Copilot Inline Chat** bar directly inside the code editor.
+2. Type the following clear, high-level task into the input bar and press Enter:
+   ```text
+   Generate an async function to retrieve data from a given URL string and build the required output dictionary
+Verified Results Validation
+Look closely at the code block Copilot generates in your editor window. You will see that it read and translated every symbol constraint into your working code structure:
+#, ##, ### (Headers): Copilot parsed your multi-level hierarchy, prioritizing the overall project goal while respecting the specific sub-section (### Naming Schemes) rules.
+-, *, 1. (Lists): It read both the bulleted constraints and the sequential numbering rules in order.
+(Bold) & * (Italics): It flagged PROHIBITED as a strict rule and *MANDATED* as a primary instruction.
+~~ (Strikethrough): Copilot understood that the struck-through items (~~% formatting~~) mean "do not use this old way."
+` (Inline Code): It treated pipeline_, _fetcher, httpx, and requests as literal programming terms. The generated function name will look like async def market_data_fetcher(url):.
+```json (Code Block): Copilot parsed the exact dictionary layout inside the code block fences. The final returnstatement of the generated python function will precisely map your required JSON keys (status_code, payload_data, and execution_timestamp).
+> (Blockquote): Copilot treated this as a high-priority enforcement rail, ensuring no legacy print debugging options leaked into your functional code block.
+[Text](URL) & - [ ] (Links & Tasks): While Copilot ignores tracking your incomplete tasks or looking up external hyperlinks while writing code, it preserves these sections to maintain your documentation layout when you ask questions about project status in the chat sidebar.
+ 
+ 
  
  
