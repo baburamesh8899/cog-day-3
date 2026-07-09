@@ -89,4 +89,26 @@ Plaintext
 Press Enter.
 Observe the result: Look at the sidebar output. Copilot targets the script directly, bypasses conversational explanations, and outputs a copy-pasteable Pytest file designed to find breaking points in your selected code block.
  
+
+
+
+ 1. Headers & Sections
+# (Hash) — Heading 1: Used once at the very top for the main title of your file.
+## (Double Hash) — Heading 2: Used for major sections (e.g., ## Library Restrictions).
+### (Triple Hash) — Heading 3: Used for sub-sections inside a major section.
+2. Lists & Organization
+- or * (Dash or Asterisk followed by a space) — Unordered List: Creates a standard bullet point for listing out rules.
+1. (Number followed by a period and a space) — Ordered List: Creates a numbered step-by-step list (e.g., 1. Step one, 2. Step two).
+3. Text Formatting (Emphasis)
+(Double Asterisks on both sides) — Bold: Used to highlight high-priority keywords, warnings, or mandated requirements (e.g., MANDATED).
+* (Single Asterisk on both sides) — Italics: Used to give subtle emphasis to a word.
+~~ (Double Tildes on both sides) — ~~Strikethrough~~: Used to show something outdated or removed.
+4. Code & Technical Formatting
+` (Single Backtick on both sides) — Inline Code: Wraps tiny snippets of code, variable names, or file names within a regular sentence so they stand out in a distinct font (e.g., use `snake_case` variables).
+``` (Triple Backticks) — Code Block Fences: Used to sandwich larger, multi-line blocks of code or data structures. You place them on their own line before and after the code block.
+> (Greater Than symbol followed by a space) — Blockquote: Creates a callout box with a vertical line next to it. Perfect for highlighting critical notes, golden rules, or system alerts.
+5. Links & Checklist Items
+[Text](URL) (Square brackets then Parentheses) — Hyperlink: Turns text into a clickable link.
+- [ ] and - [x] (Dash, space, square brackets) — Task List: Creates checkboxes. The [x] marks a checkbox as completed.
+ 
  
